@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse, after } from 'next/server';
-import type { FilterQuery } from 'mongoose';
+import type { QueryFilter } from 'mongoose';
 import dbConnect from '@/lib/db';
 import Experience, { type IExperience } from '@/models/Experience';
 import Company from '@/models/Company';
@@ -23,9 +23,9 @@ export async function GET(request: NextRequest) {
         const page = parseInt(searchParams.get('page') || '1');
         const limit = parseInt(searchParams.get('limit') || '50');
 
-        const query: FilterQuery<IExperience> = {};
+        const query: QueryFilter<IExperience> = {};
         if (status && status !== 'ALL') {
-            query.status = status;
+            query.status = status as IExperience['status'];
         }
 
         const [experiences, total] = await Promise.all([
@@ -99,7 +99,7 @@ export async function PATCH(request: NextRequest) {
         const experience = await Experience.findByIdAndUpdate(
             id,
             { status: newStatus },
-            { new: true }
+            { returnDocument: 'after' }
         ).lean();
 
         if (!experience) {

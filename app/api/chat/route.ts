@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import Groq from 'groq-sdk';
 import { GROQ_MODELS } from '@/lib/ai-models';
 import dbConnect from '@/lib/db';
-import type { FilterQuery, Types } from 'mongoose';
+import type { QueryFilter, Types } from 'mongoose';
 import ExperienceChunk, { type IExperienceChunk } from '@/models/ExperienceChunk';
 import Company from '@/models/Company';
 import { getEmbedding, cosineSimilarity, loadModel } from '@/lib/vector';
@@ -217,7 +217,7 @@ For keywords: the words a student's write-up would use for what is asked, with a
         // name or alias) and match exactly — no partial-prefix false positives.
         // Hidden companies never reach the chatbot, in either retrieval path.
         const hidden = await Company.distinct('canonicalName', { isHidden: true });
-        const companyFilter: FilterQuery<IExperienceChunk> = { 'metadata.companyName': { $nin: hidden } };
+        const companyFilter: QueryFilter<IExperienceChunk> = { 'metadata.companyName': { $nin: hidden } };
         let companyName: string | null = null;
         if (extractedCompany) {
             // Extraction already resolved the name against the live company

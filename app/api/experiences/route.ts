@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import dbConnect from '@/lib/db';
 import Experience, { type IExperience } from '@/models/Experience';
-import type { FilterQuery } from 'mongoose';
+import type { QueryFilter } from 'mongoose';
 import Company from '@/models/Company';
 import { rebuildChunksForExperience, deleteChunksForExperience } from '@/lib/chunks';
 import ExperienceChunk from '@/models/ExperienceChunk';
@@ -347,7 +347,7 @@ export async function GET(request: NextRequest) {
         // Only show APPROVED experiences to public users, and never from a
         // hidden company (same rule the home feed applies in actions/experience.ts)
         const hidden = await Company.distinct('canonicalName', { isHidden: true });
-        const query: FilterQuery<IExperience> = {
+        const query: QueryFilter<IExperience> = {
             status: 'APPROVED',
             company: company ? { $eq: company, $nin: hidden } : { $nin: hidden },
         };
