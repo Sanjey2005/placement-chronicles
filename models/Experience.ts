@@ -5,7 +5,7 @@ import mongoose, { Schema, Document, Model } from 'mongoose';
 // ============================================================================
 
 // Online Test Round
-export interface IOnlineTestRound {
+interface IOnlineTestRound {
     type: 'test';
     roundNumber: number;
     topics: string;
@@ -17,7 +17,7 @@ export interface IOnlineTestRound {
 }
 
 // Hackathon Round
-export interface IHackathonRound {
+interface IHackathonRound {
     type: 'hackathon';
     roundNumber: number;
     problemStatement: string;
@@ -26,7 +26,7 @@ export interface IHackathonRound {
 }
 
 // Group Discussion Round
-export interface IGdRound {
+interface IGdRound {
     type: 'gd';
     roundNumber: number;
     topics: string;
@@ -34,7 +34,7 @@ export interface IGdRound {
 }
 
 // Interview Round
-export interface IInterviewRound {
+interface IInterviewRound {
     type: 'interview';
     roundNumber: number;
     interviewType?: 'technical' | 'hr' | 'managerial' | 'mixed';
@@ -47,7 +47,7 @@ export interface IInterviewRound {
 }
 
 // Legacy Round (for backward compatibility)
-export interface ILegacyRound {
+interface ILegacyRound {
     roundNumber: number;
     roundType: string;
     questions: string[];
@@ -62,14 +62,14 @@ export type IRound = IOnlineTestRound | IHackathonRound | IInterviewRound | IGdR
 // Enums & Types
 // ============================================================================
 
-export type PlacementType = 'ON_CAMPUS' | 'OFF_CAMPUS';
-export type RoleType = 'FULL_TIME' | 'INTERNSHIP' | 'SUMMER_INTERNSHIP';
-export type Verdict = 'ACCEPTED' | 'REJECTED';
+type PlacementType = 'ON_CAMPUS' | 'OFF_CAMPUS';
+type RoleType = 'FULL_TIME' | 'INTERNSHIP' | 'SUMMER_INTERNSHIP';
+type Verdict = 'ACCEPTED' | 'REJECTED';
 
-export const PLACEMENT_TYPES = ['ON_CAMPUS', 'OFF_CAMPUS'];
-export const ROLE_TYPES = ['FULL_TIME', 'INTERNSHIP', 'SUMMER_INTERNSHIP'];
-export const WORK_MODELS = ['ON_SITE', 'WFH', 'HYBRID'];
-export const VERDICTS = ['ACCEPTED', 'REJECTED'];
+const PLACEMENT_TYPES = ['ON_CAMPUS', 'OFF_CAMPUS'];
+const ROLE_TYPES = ['FULL_TIME', 'INTERNSHIP', 'SUMMER_INTERNSHIP'];
+const WORK_MODELS = ['ON_SITE', 'WFH', 'HYBRID'];
+const VERDICTS = ['ACCEPTED', 'REJECTED'];
 
 // ============================================================================
 // Experience Document Interface

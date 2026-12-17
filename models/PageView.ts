@@ -5,7 +5,7 @@ import mongoose, { Schema, Model } from 'mongoose';
  * /admin/analytics. Privacy: no IP address, cookie or roll number is stored;
  * visitorId is a salted one-way hash that changes every day.
  */
-export interface IPageView {
+interface IPageView {
     createdAt: Date;
     lastSeenAt: Date; // bumped by the open tab's heartbeat
     visitorId: string;

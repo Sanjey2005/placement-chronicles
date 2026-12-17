@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
-export interface IFeedback extends Document {
+interface IFeedback extends Document {
     studentId: string;
     message: string;
     createdAt: Date;

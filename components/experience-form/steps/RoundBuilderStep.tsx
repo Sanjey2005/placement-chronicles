@@ -76,7 +76,7 @@ function ReorderRoundItem({
 export default function RoundBuilderStep({ form }: RoundBuilderStepProps) {
     const { control, formState: { errors } } = form;
 
-    const { fields, append, remove, replace, move } = useFieldArray({
+    const { fields, append, remove, move } = useFieldArray({
         control,
         name: 'rounds',
     });

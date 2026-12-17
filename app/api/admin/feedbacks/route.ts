@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
         const feedbacks = await Feedback.find().sort({ createdAt: -1 });
 
         return NextResponse.json({ success: true, data: feedbacks });
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { success: false, error: 'An internal server error occurred while fetching feedbacks' },
             { status: 500 }

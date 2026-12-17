@@ -83,7 +83,7 @@ export async function getAllExperiences(): Promise<{
             data: visibleExperiences as unknown as IExperience[],
             companyLinks,
         };
-    } catch (error) {
+    } catch {
         return {
             success: false,
             error: 'An internal server error occurred while fetching experiences'

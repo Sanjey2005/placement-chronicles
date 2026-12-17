@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
             success: true,
             data
         });
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { success: false, error: 'An internal server error occurred while fetching companies' },
             { status: 500 }
@@ -79,7 +79,7 @@ export async function PATCH(request: NextRequest) {
         await Company.findByIdAndUpdate(companyId, { $set: update });
 
         return NextResponse.json({ success: true, message: 'Company updated successfully' });
-    } catch (error) {
+    } catch {
         return NextResponse.json({ success: false, error: 'Failed to update company' }, { status: 500 });
     }
 }

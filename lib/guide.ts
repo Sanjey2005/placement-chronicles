@@ -17,7 +17,7 @@ export const GUIDE_MIN = 3;
 /** No figure, topic, theme or trend is shown unless at least this many students back it. */
 export const MIN_EVIDENCE = 2;
 
-export interface GuideQuestion {
+interface GuideQuestion {
     question?: string;
     answerTip?: string;
 }
@@ -49,7 +49,7 @@ export interface GuideExperience {
 
 export type RoundKind = 'test' | 'interview' | 'gd' | 'hackathon' | 'other';
 
-export const KIND_LABEL: Record<RoundKind, string> = {
+const KIND_LABEL: Record<RoundKind, string> = {
     test: 'Online test',
     interview: 'Interview',
     gd: 'Group discussion',

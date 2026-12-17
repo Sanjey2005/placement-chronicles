@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail, Linkedin, Github, Send, MessageSquare } from 'lucide-react';
+import { Mail, Linkedin, Send, MessageSquare } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
@@ -29,7 +29,7 @@ export default function Footer() {
             } else {
                 toast.error(data.error || 'Failed to submit feedback');
             }
-        } catch (error) {
+        } catch {
             toast.error('An error occurred. Please try again.');
         } finally {
             setLoading(false);

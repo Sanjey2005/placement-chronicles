@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
-export interface IAdminLog extends Document {
+interface IAdminLog extends Document {
     action: string;       // 'APPROVE' | 'REJECT' | 'DELETE' | 'FLAG'
     adminId: string;      // Admin identifier
     targetId: string;     // Experience ID that was acted upon

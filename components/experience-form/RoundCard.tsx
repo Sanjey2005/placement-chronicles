@@ -5,7 +5,6 @@ import { ExperienceFormData, OnlineTestRound, HackathonRound, InterviewRound, Gr
 import { Trash2, Plus, X, Beaker, Code, Users, Link as LinkIcon, MessageSquare, GripVertical, Youtube, Github, HardDrive } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { DragControls } from 'framer-motion';
 
 const errorRing = 'border-destructive ring-2 ring-destructive/20';
 
@@ -20,7 +19,6 @@ interface RoundCardProps {
     index: number;
     displayRoundNumber?: number;
     onRemove: () => void;
-    dragControls?: DragControls;
     isDragging?: boolean;
     isExpanded?: boolean;
     onToggleExpand?: () => void;
@@ -31,12 +29,11 @@ export default function RoundCard({
     index,
     displayRoundNumber,
     onRemove,
-    dragControls,
     isDragging = false,
     isExpanded: controlledIsExpanded,
     onToggleExpand,
 }: RoundCardProps) {
-    const { register, watch, setValue, control, formState: { errors } } = form;
+    const { register, watch, control, formState: { errors } } = form;
     const [localIsExpanded, setLocalIsExpanded] = useState(true);
 
     const isExpanded = controlledIsExpanded !== undefined ? controlledIsExpanded : localIsExpanded;
@@ -89,7 +86,7 @@ export default function RoundCard({
         }
     };
 
-    const { icon: Icon, color, label } = getRoundStyle();
+    const { icon: Icon, label } = getRoundStyle();
 
     const roundError = errors.rounds?.[index] as RoundErrors | undefined;
 

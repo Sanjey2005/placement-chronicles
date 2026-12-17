@@ -2,7 +2,7 @@
 
 import { UseFormReturn } from 'react-hook-form';
 import { ExperienceFormData } from '@/lib/schemas/experience-schema';
-import { CheckCircle2, XCircle, Clock, Lightbulb } from 'lucide-react';
+import { CheckCircle2, XCircle, Lightbulb } from 'lucide-react';
 
 interface ConclusionStepProps {
     form: UseFormReturn<ExperienceFormData>;

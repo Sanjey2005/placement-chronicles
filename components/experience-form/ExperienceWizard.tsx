@@ -7,8 +7,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ExperienceFormData, experienceFormSchema } from '@/lib/schemas/experience-schema';
 import { ArrowLeft, ArrowRight, Upload, Check } from 'lucide-react';
 import { toast } from 'sonner';
-import GridBackground from '@/components/GridBackground';
-import GlassCard from '@/components/GlassCard';
 
 // Step components (we'll create these)
 import BasicInfoStep from './steps/BasicInfoStep';

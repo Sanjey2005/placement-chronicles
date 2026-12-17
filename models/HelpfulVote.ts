@@ -5,7 +5,7 @@ import mongoose, { Schema, Model, Types } from 'mongoose';
  * vote per student per experience at the database level. voterId is a salted
  * one-way hash (lib/helpful.ts), so no roll number is stored.
  */
-export interface IHelpfulVote {
+interface IHelpfulVote {
     experienceId: Types.ObjectId;
     voterId: string;
     createdAt: Date;

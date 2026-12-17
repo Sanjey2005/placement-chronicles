@@ -10,5 +10,3 @@ export const GROQ_MODELS = {
     FAST: 'openai/gpt-oss-20b',
     VERSATILE: 'openai/gpt-oss-120b',
 } as const;
-
-export type GroqModelType = (typeof GROQ_MODELS)[keyof typeof GROQ_MODELS];

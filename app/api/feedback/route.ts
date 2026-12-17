@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
         });
 
         return NextResponse.json({ success: true, message: 'Feedback submitted successfully' });
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { success: false, error: 'An internal server error occurred while submitting feedback' },
             { status: 500 }

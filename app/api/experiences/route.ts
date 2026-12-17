@@ -7,7 +7,7 @@ import { rebuildChunksForExperience, deleteChunksForExperience } from '@/lib/chu
 import ExperienceChunk from '@/models/ExperienceChunk';
 import { experienceFormSchema } from '@/lib/schemas/experience-schema';
 import AdminLog from '@/models/AdminLog';
-import { escapeRegex, sanitizeObject } from '@/lib/sanitize';
+import { escapeRegex } from '@/lib/sanitize';
 import { moderateExperience } from '@/lib/moderation';
 import { groqApiRateLimit, retryAfterSeconds, submitRateLimit } from '@/lib/ratelimit';
 import { batchBackupAndDelete } from '@/lib/backup';
@@ -101,7 +101,7 @@ export async function POST(request: NextRequest) {
                         { status: 429, headers: { 'Retry-After': '60' } }
                     );
                 }
-            } catch (limitError) {
+            } catch {
                 // Fail open on Redis failure, fall through to moderation attempt
             }
         }
@@ -191,7 +191,7 @@ export async function POST(request: NextRequest) {
                                 needsCompanyNormalization: false,
                             });
                         }
-                    } catch (singleErr) {
+                    } catch {
                         // Skip this one, will retry on next successful call
                     }
                 }
@@ -199,7 +199,7 @@ export async function POST(request: NextRequest) {
                 // Non-critical: don't block the current submission
                 console.error('Deferred normalization batch error:', deferredErr);
             }
-        } catch (modError) {
+        } catch {
             // Groq unavailable → flag for manual admin review
             status = 'FLAGGED';
             moderationReason = 'AI Service Unavailable - Manual Review Required';
@@ -212,7 +212,7 @@ export async function POST(request: NextRequest) {
             if (!existingCompany) {
                 await Company.create({ canonicalName: finalCompanyName, link: companyWebsite });
             }
-        } catch (companyError) {
+        } catch {
             // Don't block submission, just log error conceptually
         }
 

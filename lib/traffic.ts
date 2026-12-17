@@ -207,7 +207,7 @@ export function flag(code: string | null | undefined): string {
 
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 
-export function countryName(code: string | null | undefined): string {
+function countryName(code: string | null | undefined): string {
     if (!code) return 'Unknown';
     try {
         return regionNames.of(code) ?? code;

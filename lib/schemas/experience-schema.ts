@@ -3,7 +3,7 @@ import { z } from 'zod';
 // ============================================================================
 // STEP 1: Basic Info Schema
 // ============================================================================
-export const basicInfoSchema = z.object({
+const basicInfoSchema = z.object({
     studentName: z.string().min(2, 'Name must be at least 2 characters'),
     company: z.string().min(2, 'Company name is required'),
     role: z.string().min(2, 'Role is required'),
@@ -23,7 +23,7 @@ export const basicInfoSchema = z.object({
 // ============================================================================
 
 // Online Test Round — topics & studySources are plain strings
-export const onlineTestRoundSchema = z.object({
+const onlineTestRoundSchema = z.object({
     type: z.literal('test'),
     roundNumber: z.number().min(1),
     topics: z.string().min(1, 'Topics are required (e.g. DSA, OS, DBMS)'),
@@ -45,7 +45,7 @@ export const onlineTestRoundSchema = z.object({
 });
 
 // Hackathon Round — problemStatement & strategy
-export const hackathonRoundSchema = z.object({
+const hackathonRoundSchema = z.object({
     type: z.literal('hackathon'),
     roundNumber: z.number().min(1),
     problemStatement: z.string().min(5, 'Please describe the problem statement'),
@@ -58,7 +58,7 @@ export const hackathonRoundSchema = z.object({
 });
 
 // Group Discussion Round — topics & tips
-export const groupDiscussionRoundSchema = z.object({
+const groupDiscussionRoundSchema = z.object({
     type: z.literal('gd'),
     roundNumber: z.number().min(1),
     topics: z.string().min(5, 'Please describe the GD topic(s)'),
@@ -66,7 +66,7 @@ export const groupDiscussionRoundSchema = z.object({
 });
 
 // Interview Round — interviewType, questions, notes, duration
-export const interviewRoundSchema = z.object({
+const interviewRoundSchema = z.object({
     type: z.literal('interview'),
     roundNumber: z.number().min(1),
     interviewType: z.enum(['technical', 'hr', 'managerial', 'mixed']).default('technical'),
@@ -101,7 +101,7 @@ export const interviewRoundSchema = z.object({
 });
 
 // Discriminated Union for all round types
-export const roundSchema = z.discriminatedUnion('type', [
+const roundSchema = z.discriminatedUnion('type', [
     onlineTestRoundSchema,
     hackathonRoundSchema,
     interviewRoundSchema,
@@ -109,7 +109,7 @@ export const roundSchema = z.discriminatedUnion('type', [
 ]);
 
 // Step 2 Schema: Array of rounds + global resume flag
-export const roundBuilderSchema = z.object({
+const roundBuilderSchema = z.object({
     rounds: z.array(roundSchema).min(1, 'At least one round is required'),
     resumeShortlisting: z.boolean().default(false),
 });
@@ -117,7 +117,7 @@ export const roundBuilderSchema = z.object({
 // ============================================================================
 // STEP 3: Conclusion Schema
 // ============================================================================
-export const conclusionSchema = z.object({
+const conclusionSchema = z.object({
     finalVerdict: z.enum(['selected', 'rejected'], { error: 'Please select an outcome' }),
     tipsForJuniors: z.string().default(''),
     overallExperience: z.string().optional(),
@@ -137,14 +137,11 @@ export const experienceFormSchema = basicInfoSchema
 // ============================================================================
 // Type Exports
 // ============================================================================
-export type BasicInfo = z.infer<typeof basicInfoSchema>;
 export type OnlineTestRound = z.infer<typeof onlineTestRoundSchema>;
 export type HackathonRound = z.infer<typeof hackathonRoundSchema>;
 export type InterviewRound = z.infer<typeof interviewRoundSchema>;
 export type GroupDiscussionRound = z.infer<typeof groupDiscussionRoundSchema>;
 export type Round = z.infer<typeof roundSchema>;
-export type RoundBuilder = z.infer<typeof roundBuilderSchema>;
-export type Conclusion = z.infer<typeof conclusionSchema>;
 export type ExperienceFormData = z.infer<typeof experienceFormSchema>;
 
 // ============================================================================
@@ -186,13 +183,3 @@ export const getDefaultRound = (type: 'test' | 'hackathon' | 'interview' | 'gd',
             };
     }
 };
-
-// ============================================================================
-// Helper: Validation for PDF Auto-fill
-// ============================================================================
-export const pdfExtractionSchema = experienceFormSchema.partial({
-    tipsForJuniors: true,
-    overallExperience: true,
-});
-
-export type PDFExtractionData = z.infer<typeof pdfExtractionSchema>;

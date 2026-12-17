@@ -59,28 +59,6 @@ export function averageRounds(experiences: Array<{ rounds?: unknown[] }>): numbe
   return counts.reduce((a, b) => a + b, 0) / counts.length;
 }
 
-/** "2 months ago" — createdAt is sorted by but was never displayed. */
-export function relativeTime(date: string | Date | undefined): string | null {
-  if (!date) return null;
-  const then = new Date(date).getTime();
-  if (Number.isNaN(then)) return null;
-
-  const seconds = Math.round((Date.now() - then) / 1000);
-  const units: Array<[Intl.RelativeTimeFormatUnit, number]> = [
-    ['year', 31536000],
-    ['month', 2592000],
-    ['week', 604800],
-    ['day', 86400],
-    ['hour', 3600],
-    ['minute', 60],
-  ];
-  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
-  for (const [unit, secs] of units) {
-    if (Math.abs(seconds) >= secs) return rtf.format(-Math.round(seconds / secs), unit);
-  }
-  return rtf.format(0, 'minute');
-}
-
 /**
  * Update query params in place, without a navigation or a server round trip
  * (Next's router picks up history.replaceState). Client-only.

@@ -2,7 +2,7 @@
 
 import { UseFormReturn } from 'react-hook-form';
 import { ExperienceFormData } from '@/lib/schemas/experience-schema';
-import { Building2, Briefcase, Calendar, IndianRupee, User, FileText, GraduationCap, Clock, CheckCircle2, AlertCircle, History, MapPin } from 'lucide-react';
+import { Building2, Briefcase, Calendar, IndianRupee, User, GraduationCap, AlertCircle, History, MapPin } from 'lucide-react';
 
 interface BasicInfoStepProps {
     form: UseFormReturn<ExperienceFormData>;

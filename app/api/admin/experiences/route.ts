@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
             page,
             totalPages: Math.ceil(total / limit),
         });
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { success: false, error: 'An internal server error occurred while fetching admin experiences' },
             { status: 500 }
@@ -195,7 +195,7 @@ export async function PATCH(request: NextRequest) {
             success: true,
             data: { ...experience, _id: String(experience._id) },
         });
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { success: false, error: 'An internal server error occurred while updating experience status' },
             { status: 500 }
@@ -245,7 +245,7 @@ export async function DELETE(request: NextRequest) {
         });
 
         return NextResponse.json({ success: true });
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { success: false, error: 'An internal server error occurred while deleting experience' },
             { status: 500 }

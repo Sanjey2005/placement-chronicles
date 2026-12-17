@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
             success: true,
             data: { total, pending, flagged, approved, rejected },
         });
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { success: false, error: 'An internal server error occurred while fetching admin stats' },
             { status: 500 }

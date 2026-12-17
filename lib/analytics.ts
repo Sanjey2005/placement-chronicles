@@ -23,7 +23,7 @@ export interface Item {
 }
 
 /** Experiences shared in one IST month; `t` is "YYYY-MM". */
-export interface SeriesPoint {
+interface SeriesPoint {
     t: string;
     count: number;
 }

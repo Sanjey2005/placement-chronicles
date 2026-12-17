@@ -11,7 +11,7 @@ if (!UPSTASH_REDIS_REST_URL || !UPSTASH_REDIS_REST_TOKEN) {
 }
 
 // Initialize Redis client
-export const redis = UPSTASH_REDIS_REST_URL && UPSTASH_REDIS_REST_TOKEN
+const redis = UPSTASH_REDIS_REST_URL && UPSTASH_REDIS_REST_TOKEN
     ? new Redis({
         url: UPSTASH_REDIS_REST_URL,
         token: UPSTASH_REDIS_REST_TOKEN,
@@ -27,5 +27,3 @@ export const chatRateLimiter = redis
         prefix: '@upstash/ratelimit/chat',
     })
     : null;
-
-export default redis;

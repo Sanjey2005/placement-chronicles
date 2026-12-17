@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
             success: true,
             data: serialized,
         });
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { success: false, error: 'An internal server error occurred while fetching admin logs' },
             { status: 500 }
@@ -46,7 +46,7 @@ export async function DELETE(request: NextRequest) {
         await dbConnect();
         await AdminLog.deleteMany({});
         return NextResponse.json({ success: true });
-    } catch (error) {
+    } catch {
         return NextResponse.json(
             { success: false, error: 'An internal server error occurred while clearing logs' },
             { status: 500 }
