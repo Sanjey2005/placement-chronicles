@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
             });
         }
 
-        const ROLL_REGEX = /^\d{2}(pw|pd|pc|pt)\d{2}$/i;
+        const ROLL_REGEX = /^\d{2}(pw|pd|pc|pt|po)\d{2}$/i;
         if (!ROLL_REGEX.test(rollno)) {
             return invalidCredentials();
         }
